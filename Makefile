@@ -26,7 +26,7 @@ SRC	=	./src/parsing.c\
 		./src/main.c\
 		./src/pipe_tab_functions.c
 all	:
-	gcc -g -g3 $(SRC) -o mysh
+	gcc -g -g3 $(SRC) -o 42sh
 
 clean	:
 	rm -f ./src/*~
@@ -35,7 +35,7 @@ clean	:
 	rm -f *vgcore*
 
 fclean	:clean
-	rm -f mysh
+	rm -f 42sh
 
 re	:fclean all
 
