@@ -1,0 +1,136 @@
+/*
+** EPITECH PROJECT, 2024
+** my.h
+** File description:
+** my.h
+*/
+
+#include <dirent.h>
+#include <stdlib.h>
+#include <stdio.h>
+#include <unistd.h>
+#include <sys/wait.h>
+#include <stdbool.h>
+#include <string.h>
+#include <sys/stat.h>
+#include <fcntl.h>
+#include <errno.h>
+
+#ifndef __MY_H__
+    #define __MY_H__
+    #define COND(src, d) (src[d.j] != '=' && src[d.j] != '\0')
+    #define TWO(src, d, b, c) (src[d.j] != c && src[d.j] != b)
+
+typedef struct my_list list_t;
+struct my_list {
+    char *key;
+    char *value;
+    list_t *next;
+};
+
+typedef struct clean val_t;
+struct clean {
+    int i;
+    int j;
+    int s;
+};
+
+typedef struct compteurs value_t;
+struct compteurs {
+    int j;
+    int k;
+    int n;
+};
+
+extern list_t **list;
+extern int check;
+extern pid_t *pid;
+extern int k;
+extern int echo;
+extern char **sv;
+extern int j;
+extern int **pipe_tab;
+extern int p;
+void free_pipe_tab(void);
+int **init(int **pipe_tab, int k);
+int handle_pipe_syntax_error(char **tab1);
+int check_errno_value(char *str);
+char **extract_command(char **tab);
+char *extract_filename(char **tab);
+int check_space(char *str);
+void cut(char **tab, char **env);
+int inf_redirect(char *file, char *str);
+int cut_redirect(char *command, char **tab, char **env, char *str);
+int redirect1(char *command, char **tab, char **env, char *str);
+char *concat_string(char *dest, char *src, int n);
+int redirect(char *command, char **tab, char **env, char *str);
+int handle_exec_error(char *command);
+int execute_first(char *command, char **tab, char **env, char *str);
+int execute_mid(char *command, char **tab, char **env, char *str);
+int execute_last(char *command, char **tab, char **env, char *str);
+int dir_cond(char **tab);
+char *check_redirect(char **tab);
+int wait_process(void);
+char **my_str_to_word_array1(char *src, char c, char b);
+int set_env(char **tab, char **env, list_t **list);
+int unset_env(char **tab, char **env, list_t **list);
+void output(int status);
+int split1(char **env, char **tab, char **path);
+int my_getline1(char **env, char **tab, char **path, char *str);
+void replace_tab_space_by_semicolon(char *src, char c);
+int split_command_line(char **path, char **env, int echo);
+int file_dir(char *path);
+void replace_tabulations_by_space(char *src);
+int find_slash(char *str);
+int for_errno(void);
+void replace_tabulations_by_space(char *src);
+int is_binary(char *str);
+int for_cut(char **tab, int echo);
+int disp_echo(int echo);
+int for_exit(char **tab, int echo);
+void my_put_nbr(long long int nb);
+int simple_exec(char *command, char **tab, char **env, char *str);
+int invalid_key(char *str);
+char *cleanspace(char *str);
+char **my_str_to_word_array(char *src, char c);
+char *my_str_is_value(char *src);
+char *my_strndup(char *src);
+void free_list(list_t **list);
+int is_dir(char *path);
+list_t **del_back(list_t **list, char *str1, char *str2);
+int first_push_back(list_t **list, char *str);
+int len(char **tab);
+char **get_tab(list_t **list);
+char **my_setenv(char **env, char **tab, list_t **list);
+char **my_unsetenv(char **env, char **tab, list_t **list);
+list_t **push_back(list_t **list, char *str1, char *str2);
+int execute_command(char *command, char **tab, char **env, char *str);
+int command_options(char **tab, char **env, char **path, char *st);
+int disp_env(char **env);
+int basic_cd(char *str, char **env);
+int change_root_dir(char **env);
+int change_prev_dir(char **env);
+int change_dir(char **tab, char **env);
+int execute_cd(char **tab, char **env);
+char *clean(char *str);
+int clean_loop(char *src, int i);
+int clean_len(char *src);
+value_t len_loop(char *src, value_t d);
+int my_strncmp(char *str1, char *str2, int m);
+char *my_strdup(char *src);
+int execute(char *command, char **tab, char **env, char *str);
+char *remove_end(char *str);
+int my_strlen(char *str);
+int my_strcmp(char *str1, char *str2);
+int my_getline(char **env, char **tab, char **path, char *str);
+char **find_path(char **env);
+char *find_command(char *str, char **env, char **path);
+int first_line(char *str);
+int *nbr_col(char *str);
+int for_space(char *src, int j);
+char **my_str_to_line_array(char *src);
+char *my_strcat(char *str, char *src);
+void free_tab(char **tab);
+char **split_words(char *str);
+char **change_env(char **env, char *str, char *old);
+#endif

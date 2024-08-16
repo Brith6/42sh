@@ -1,0 +1,46 @@
+##
+## EPITECH PROJECT, 2024
+## minishell1
+## File description:
+## makefile
+##
+
+SRC	=	./src/parsing.c\
+		./src/parsing1.c\
+		./src/parsing2.c\
+		./src/find_command.c\
+		./src/my_functions.c\
+		./src/execute.c\
+		./src/builtins.c\
+		./src/builtins1.c\
+		./src/setenv.c\
+		./src/unsetenv.c\
+		./src/str_to_word_array.c\
+		./src/error.c\
+		./src/for_cut.c\
+		./src/split_commands.c\
+		./src/str_to_word_array1.c\
+		./src/pipe_functions.c\
+		./src/pipe_functions1.c\
+		./src/redirections.c\
+		./src/main.c\
+		./src/pipe_tab_functions.c
+all	:
+	gcc -g -g3 $(SRC) -o mysh
+
+clean	:
+	rm -f ./src/*~
+	rm -f ./include/*~
+	rm -f ./src/*#
+	rm -f *vgcore*
+
+fclean	:clean
+	rm -f mysh
+
+re	:fclean all
+
+style	:fclean
+		coding-style . .
+		clear
+		cat coding-style-reports.log
+		rm -f coding-style-reports.log
