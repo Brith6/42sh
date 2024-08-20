@@ -6,6 +6,7 @@
 */
 
 #include "../include/my.h"
+history_t *history;
 
 int check_space(char *str)
 {
@@ -78,5 +79,6 @@ int main(int ac, char **av, char **env)
     check = 0;
     k = 0;
     pid = NULL;
+    history = initialise_history();
     return main_content(ac, av, env, path);
 }

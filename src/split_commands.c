@@ -148,6 +148,7 @@ int split_command_line(char **path, char **env, int echo)
 
     write(1, "$>", 2);
     while (getline(&line, &n, stdin) != -1) {
+        line = handle_history(line);
         replace_tab_space_by_semicolon(line, ';');
         tab = my_str_to_word_array(line, ';');
         if (tab[0][0] == '\0') {

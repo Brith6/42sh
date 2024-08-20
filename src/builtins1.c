@@ -83,6 +83,8 @@ int command_options(char **tab, char **env, char **path, char *st)
         return set_env(tab, env, list);
     if (my_strcmp(tab[0], "unsetenv") == 0)
         return unset_env(tab, env, list);
+    if (my_strcmp(tab[0], "history") == 0)
+        display_history(history);
     else {
         str = my_strcat("/", tab[0]);
         command = find_command(str, env, path);

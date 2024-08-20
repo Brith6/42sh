@@ -24,7 +24,12 @@ SRC	=	./src/parsing.c\
 		./src/pipe_functions1.c\
 		./src/redirections.c\
 		./src/main.c\
-		./src/pipe_tab_functions.c
+		./src/pipe_tab_functions.c\
+		./src/history_function.c\
+		./src/history_data.c\
+		./src/history.c\
+		./src/gettime.c\
+		./src/handle_history.c
 all	:
 	gcc -g -g3 $(SRC) -o 42sh
 
