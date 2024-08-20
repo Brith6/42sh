@@ -14,7 +14,7 @@ history_t *initialise_history(void)
     list = malloc(sizeof(history_t));
     list->first = NULL;
     list->last = NULL;
-    list->i = 1;
+    list->i = 0;
     return list;
 }
 

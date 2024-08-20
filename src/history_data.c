@@ -53,7 +53,8 @@ int display_history(history_t *list)
 
     now = list->first;
     while (now != NULL) {
-        printf("\t%d\t%s\t%s\n", now->id, now->hour, now->data);
+        if (now->id != 0)
+            printf("    %d   %s   %s\n", now->id, now->hour, now->data);
         now = now->next;
     }
     return 0;

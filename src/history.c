@@ -20,5 +20,9 @@ char *replace_to_history(history_t **list, int id, char *data)
     }
     if (str == NULL && id == -1)
         append_to_history(list, data);
+    if (id != - 1 && str == NULL) {
+        printf("%d: Event not found.\n", id);
+        return "\0";
+    }
     return NULL;
 }

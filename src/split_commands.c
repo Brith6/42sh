@@ -142,22 +142,35 @@ static void free_pid(void)
     write(1, "$>", 2);
 }
 
+char **continue_in_split_command_line(char **tab, char *s)
+{
+    if (s[0] == '\0') {
+        write(1, "$>", 2);
+        return NULL;
+    }
+    replace_tab_space_by_semicolon(s, ';');
+    tab = my_str_to_word_array(s, ';');
+    if (tab[0][0] == '\0') {
+        echo = check_null_command(s);
+        return NULL;
+    }
+    return tab;
+}
+
 int split_command_line(char **path, char **env, int echo)
 {
     char **tab = NULL;
+    char *s = NULL;
 
     write(1, "$>", 2);
     while (getline(&line, &n, stdin) != -1) {
-        line = handle_history(line);
-        replace_tab_space_by_semicolon(line, ';');
-        tab = my_str_to_word_array(line, ';');
-        if (tab[0][0] == '\0') {
-            echo = check_null_command(line);
+        s = handle_history(line);
+        tab = continue_in_split_command_line(tab, s);
+        if (tab == NULL)
             continue;
-        }
         echo = split(echo, tab, path, env);
         if (echo == 2)
-            echo = check_null_command(line);
+            echo = check_null_command(s);
         free_pid();
     }
     return echo;

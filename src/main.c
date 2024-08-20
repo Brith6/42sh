@@ -80,5 +80,6 @@ int main(int ac, char **av, char **env)
     k = 0;
     pid = NULL;
     history = initialise_history();
+    append_to_history(&history, "fin");
     return main_content(ac, av, env, path);
 }
