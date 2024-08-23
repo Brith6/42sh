@@ -21,6 +21,11 @@ history_t *initialise_history(void)
 int condition_history(history_t **list, request_t **now)
 {
     if ((*now)->next == NULL) {
+        if ((*now)->previous == NULL) {
+            (*list)->first = NULL;
+            (*list)->last = NULL;
+            return 0;
+        }
         (*list)->last = (*now)->previous;
         (*list)->last->next = NULL;
     } else if ((*now)->previous == NULL) {
@@ -30,4 +35,5 @@ int condition_history(history_t **list, request_t **now)
         (*now)->next->previous = (*now)->previous;
         (*now)->previous->next = (*now)->next;
     }
+    return 1;
 }
