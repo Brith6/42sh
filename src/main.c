@@ -57,7 +57,6 @@ int handle_pipe_syntax_error(char **tab1)
 int main_content(int ac, char **av, char **env, char **path)
 {
     int i = 0;
-    int echo = 0;
 
     if (ac > 1)
         return file_dir(av[1]);
@@ -78,6 +77,8 @@ int main(int ac, char **av, char **env)
 
     check = 0;
     k = 0;
+    s_and = 0;
+    s_or = 0;
     pid = NULL;
     history = initialise_history();
     return main_content(ac, av, env, path);

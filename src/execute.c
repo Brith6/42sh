@@ -11,9 +11,13 @@ void output(int status)
 {
     char *str = NULL;
 
+    if (status == 136) {
+        write(2, "Floating exception\n", 19);
+        return;
+    }
     str = strsignal(WTERMSIG(status));
-    write(1, str, my_strlen(str));
-    write(1, "\n", 1);
+    write(2, str, my_strlen(str));
+    write(2, "\n", 1);
 }
 
 int for_errno(void)

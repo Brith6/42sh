@@ -41,15 +41,15 @@ char *cleanspace(char *str)
     return cpy;
 }
 
-static int find_pipe(char *str)
+int find_pipe(char *str)
 {
-    int k = 0;
+    int n = 0;
 
     for (int i = 0; str[i] != '\0'; i++) {
-        if (str[i] == '|')
-            k++;
+        if (str[i] == '|' && str[i + 1] != '|')
+            n++;
     }
-    return (k + 1);
+    return (n + 1);
 }
 
 static int check_null_command(char *str)
@@ -65,7 +65,7 @@ static int check_null_command(char *str)
     return 1;
 }
 
-static int check_pipe(char **tab1, char *str, char **path, char **env)
+int check_pipe(char **tab1, char *str, char **path, char **env)
 {
     char *str1 = NULL;
     char *str2 = NULL;
@@ -88,53 +88,12 @@ static int check_pipe(char **tab1, char *str, char **path, char **env)
     return echo;
 }
 
-static int split(int echo, char **tab, char **path, char **env)
-{
-    char **tab1 = NULL;
-    char *str = NULL;
-
-    for (int i = 0; tab[i] != NULL; i++) {
-        k = find_pipe(tab[i]);
-        if (k == 1) {
-            tab1 = split_words(tab[i]);
-            str = check_redirect(tab1);
-            echo = my_getline(env, tab1, path, str);
-        }
-        echo = check_pipe(tab1, tab[i], path, env);
-        if (echo == 2)
-            return 2;
-        if (echo == 1)
-            return 1;
-    }
-    return echo;
-}
-
-int split1(char **env, char **tab, char **path)
-{
-    char **tab1 = NULL;
-    char *save = NULL;
-    int status = 0;
-    char *str = NULL;
-
-    for (int i = 0; tab[i] != NULL; i++) {
-        tab1 = split_words(tab[i]);
-        str = check_redirect(tab1);
-        if (i == 0)
-            check = 1;
-        if (i != 0 && tab[i + 1] == NULL)
-            check = 3;
-        if (i != 0 && tab[i + 1] != NULL)
-            check = 2;
-        echo = my_getline1(env, tab1, path, str);
-    }
-    wait_process();
-    return echo;
-}
-
 static void free_pid(void)
 {
     check = 0;
     k = 0;
+    s_and = 0;
+    s_or = 0;
     if (pid != NULL) {
         free(pid);
         pid = NULL;
@@ -142,7 +101,7 @@ static void free_pid(void)
     write(1, "$>", 2);
 }
 
-char **continue_in_split_command_line(char **tab, char *s)
+static char **continue_in_split_command_line(char **tab, char *s)
 {
     if (s[0] == '\0') {
         write(1, "$>", 2);
@@ -169,6 +128,11 @@ int split_command_line(char **path, char **env, int echo)
         if (tab == NULL)
             continue;
         echo = split(echo, tab, path, env);
+        if (s_and == 1 && echo != 0) {
+            s_and = 0;
+            write(1, "$>", 2);
+            continue;
+        }
         if (echo == 2)
             echo = check_null_command(s);
         free_pid();

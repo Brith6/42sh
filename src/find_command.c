@@ -38,6 +38,7 @@ char **find_path(char **env)
         }
         i++;
     }
+    return NULL;
 }
 
 static void my_free(char *line, char *str, char **path)
