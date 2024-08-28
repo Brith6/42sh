@@ -27,6 +27,8 @@
     #include <stdlib.h>
     #include <signal.h>
     #include "struct.h"
+    #include <glob.h>
+
 
 #ifndef __MY_H__
     #define __MY_H__
@@ -78,6 +80,8 @@ extern int **pipe_tab;
 extern int p;
 extern int s_and;
 extern int s_or;
+extern int max;
+char **globbing_table(char **tab);
 int options_in_split(int echo, char *st, char **path, char **env);
 int return_in_split(char **tab1, char *str, char **path, char **env);
 int find_or(char *str);
@@ -168,4 +172,14 @@ char *my_strcat(char *str, char *src);
 void free_tab(char **tab);
 char **split_words(char *str);
 char **change_env(char **env, char *str, char *old);
+/*----------------------------Tobilius Cranius------------------------*/
+int without_globbings(char **the_path);
+int number_of_dot(char **the_path_composite, char *pwd);
+int total_number(char *pwd);
+int check_if_globbing(char *cmd);
+char **new_exec_table(char **old, char **news);
+int check_if_globbing(char *cmd);
+char **table_without(char **instruction);
+glob_t globbings(char **tab, int off);
+// int len(char *const *tab);
 #endif

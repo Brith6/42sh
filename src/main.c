@@ -7,7 +7,7 @@
 
 #include "../include/my.h"
 history_t *history;
-
+int max;
 int check_space(char *str)
 {
     int i = 0;
@@ -75,6 +75,7 @@ int main(int ac, char **av, char **env)
 {
     char **path = find_path(env);
 
+    max = 0;
     check = 0;
     k = 0;
     s_and = 0;

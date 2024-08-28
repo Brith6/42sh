@@ -91,18 +91,19 @@ int command_options(char **tab, char **env, char **path, char *st)
     char *str = NULL;
     int result = 0;
 
+    tab = globbing_table(tab);
+    if (max == 1){
+        max = 0;
+        return 0;
+    }
     result = is_builtin(tab, env);
     if (result != 2)
         return result;
     else if (path == NULL)
         return 0;
-    else {
-        str = my_strcat("/", tab[0]);
-        command = find_command(str, env, path);
-        free(str);
-        return execute_command(command, tab, env, st);
-    }
-    return 0;
+    str = my_strcat("/", tab[0]);
+    command = find_command(str, env, path);
+    return execute_command(command, tab, env, st);
 }
 
 int disp_env(char **env)

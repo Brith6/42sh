@@ -123,6 +123,7 @@ int split_command_line(char **path, char **env, int echo)
 
     write(1, "$>", 2);
     while (getline(&line, &n, stdin) != -1) {
+        //an_error_here
         s = handle_history(line);
         tab = continue_in_split_command_line(tab, s);
         if (tab == NULL)

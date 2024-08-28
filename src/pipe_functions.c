@@ -79,6 +79,11 @@ int command_options1(char **tab, char **env, char **path, char *str)
         command = find_command(str1, env, path);
         free(str1);
     }
+    tab = globbing_table(tab);
+    if (max == 1){
+        max = 0;
+        return 0;
+    }
     return execute_command1(command, tab, env, str);
 }
 

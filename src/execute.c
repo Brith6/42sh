@@ -72,6 +72,12 @@ int simple_exec(char *command, char **tab, char **env, char *str)
 
     p = fork();
     if (p == 0) {
+        for (int i = 0; tab[i] != NULL; i++)
+            if (check_if_globbing(tab[i])){
+                tab = table_without(tab);
+                break;
+            }
+        tab = table_without(tab);
         if (execve(command, tab, env) == -1) {
             write(2, command, my_strlen(command));
             for_errno();

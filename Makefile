@@ -31,7 +31,9 @@ SRC	=	./src/parsing.c\
 		./src/gettime.c\
 		./src/handle_history.c\
 		./src/and_separator.c\
-		./src/or_separator.c
+		./src/or_separator.c\
+		./src/globbings.c	\
+		./src/globe.c
 all	:
 	gcc -g -g3 $(SRC) -o 42sh
 
