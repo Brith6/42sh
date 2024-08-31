@@ -8,15 +8,6 @@
 #include "../include/my.h"
 
 int s_and;
-
-int find_and(char *str)
-{
-    for (int i = 0; str[i] != '\0'; i++)
-        if (str[i] == '&' && str[i + 1] == '&')
-            return 1;
-    return 0;
-}
-
 static int handle_separator_and(int echo, char **tab, char **path, char **env)
 {
     char **tab1 = NULL;
@@ -48,7 +39,6 @@ int separators_options(char **tab, char *st, char **path, char **env)
 {
     int i = 0;
 
-    // printf("first line in the separator\n");
     if (s_and == 0 && find_and(st) == 1) {
         handle_separator_and(echo, tab, path, env);
         i++;
@@ -57,7 +47,6 @@ int separators_options(char **tab, char *st, char **path, char **env)
         i++;
     }
     if (i == 0) {
-        // printf("nothing is print before echo\n");
         echo = options_in_split(echo, st, path, env);
         if (s_or == 1 && echo == 0)
             return echo;
@@ -70,7 +59,6 @@ int separators_options(char **tab, char *st, char **path, char **env)
 int split(int echo, char **tab, char **path, char **env)
 {
     for (int i = 0; tab[i] != NULL; i++) {
-        // printf("nothing is print before echo separator\n");
         if (separators_options(tab, tab[i], path, env) != -1)
             return echo;
     }

@@ -172,6 +172,7 @@ char *my_strcat(char *str, char *src);
 void free_tab(char **tab);
 char **split_words(char *str);
 char **change_env(char **env, char *str, char *old);
+int find_and(char *str);
 /*----------------------------Tobilius Cranius------------------------*/
 int without_globbings(char **the_path);
 int number_of_dot(char **the_path_composite, char *pwd);

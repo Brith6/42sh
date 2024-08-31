@@ -21,7 +21,7 @@ int len_t(char *const *tab)
 char **new_exec_table(char **old, char **news)
 {
     int lenght = len_t(old) + len_t(news);
-    char **new_container = malloc(sizeof(char*) * (lenght));
+    char **new_container = malloc(sizeof(char *) * (lenght));
     int j = 0;
 
     if (news == NULL)
@@ -67,4 +67,12 @@ char **globbing_table(char **tab)
             break;
         }
     return tab;
+}
+
+int find_and(char *str)
+{
+    for (int i = 0; str[i] != '\0'; i++)
+        if (str[i] == '&' && str[i + 1] == '&')
+            return 1;
+    return 0;
 }
