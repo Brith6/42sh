@@ -182,4 +182,9 @@ int check_if_globbing(char *cmd);
 char **table_without(char **instruction);
 glob_t globbings(char **tab, int off);
 // int len(char *const *tab);
+/*--------------------------Bryann functions--------------------------------*/
+char *extract(char *c_str, char c1, char c2);
+char **mix_array(char *str1, char *str2, char *keep, char sep);
+char **split_str1(char *src, char c1, char c2, char sep);
+char **split_str(char *src, char sep);
 #endif
