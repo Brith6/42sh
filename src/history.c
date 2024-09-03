@@ -9,16 +9,20 @@
 
 char *return_lastnode_or_not(void)
 {
+    char *str = NULL;
+
     if (history->last == NULL)
         return "\0";
-    printf("%s\n", history->last->data);
-    append_to_history(&history, history->last->data);
+    str = strdup(history->last->data);
+    printf("%s\n", str);
+    delete_request(&history, -2, str);
+    append_to_history(&history, str);
     return history->last->data;
 }
 
 char *event_error_msg(int id, char *data)
 {
-    if (id == 0 && data[0] != '0') {
+    if (id == -5) {
         printf("%s: Event not found.\n", data);
     } else
         printf("%d: Event not found.\n", id);

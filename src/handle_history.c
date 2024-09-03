@@ -22,6 +22,7 @@ int search_to_line(char *s)
 
 char *handle_history(char *s)
 {
+    int i = 0;
     int x = 0;
 
     x = search_to_line(s);
@@ -29,9 +30,11 @@ char *handle_history(char *s)
     s = clean(s);
     if (x == 2)
         return replace_to_history(&history, -2, NULL);
-    else if (x == 1)
-        return replace_to_history(&history, atoi(s), s);
-    else {
+    else if (x == 1) {
+        i = atoi(s);
+        i = (i == 0) ? -5 : i;
+        return replace_to_history(&history, i, s);
+    } else {
         replace_to_history(&history, -1, s);
         return s;
     }
