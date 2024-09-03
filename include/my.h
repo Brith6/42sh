@@ -57,17 +57,41 @@ struct compteurs {
 };
 
 /*--------------------------Julci's functions--------------------------------*/
+extern int cursor_pos;
+extern history_t *history;
+extern request_t *up_down;
+extern char buffer[BUFFER_SIZE];
+
+int init_buffer(void);
 char *returntime(void);
+request_t *up_key(void);
+request_t *down_key(void);
+int left(int *cursor_pos);
+int deactivate_chars(void);
+int ctrl_a(int *cursor_pos);
+char *handle_history(char *s);
 history_t *initialise_history(void);
 int display_history(history_t *list);
 int delete_history(history_t **list);
+int right(int *cursor_pos, int *index);
+int ctrl_e(int *cursor_pos, int *index);
+int print_char(int i, int j, char *buffer);
 int append_to_history(history_t **list, char *data);
+int ctrl_k(int *index, int *cursor_pos, char buffer[]);
+int ctrl_y(int *index, int *cursor_pos, char buffer[]);
 int condition_history(history_t **list, request_t **now);
 int delete_request(history_t **list, int ref, char *data);
+int copy_key_value_into_buffer(char buffer[], char *value);
 char *search_in_history(history_t **list, int id, char *data);
 char *replace_to_history(history_t **list, int id, char *data);
-char *handle_history(char *s);
-extern history_t *history;
+int redirection_key(int *cursor_pos, int *index, char buffer[]);
+int return_line_command(char buffer[], int *index, int *cursor_pos);
+int backspace(char buffer[], int *cursor_pos, int *index, char key);
+int line_edition(char buffer[], int *cursor_pos, int *index, char key);
+int ctrl_functions(char buffer[], int *cursor_pos, int *index, char key);
+int append_into_buffer(int *index, int *cursor_pos, char buffer[], char key);
+
+
 /*--------------------------Maite's functions--------------------------------*/
 extern list_t **list;
 extern int check;
