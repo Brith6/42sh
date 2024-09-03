@@ -29,6 +29,20 @@ char *event_error_msg(int id, char *data)
     return "\0";
 }
 
+char *update_history(history_t **list, int id, char *data, char *str)
+{
+    if (id != -1) {
+        delete_request(list, -2, str);
+        append_to_history(list, str);
+        return str;
+    }
+    if (id == -1) {
+        delete_request(list, -2, str);
+        append_to_history(list, str);
+        return str;
+    }
+}
+
 char *replace_to_history(history_t **list, int id, char *data)
 {
     char *str = NULL;
@@ -36,12 +50,8 @@ char *replace_to_history(history_t **list, int id, char *data)
     if (id == -2)
         return return_lastnode_or_not();
     str = search_in_history(list, id, data);
-    if (str != NULL && id != -1) {
-        delete_request(list, -2, data);
-        append_to_history(list, str);
-        printf("%s\n", str);
-        return str;
-    }
+    if (str != NULL)
+        return update_history(list, id, data, str);
     if (str == NULL && id == -1) {
         append_to_history(list, data);
         return data;

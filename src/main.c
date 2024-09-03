@@ -73,6 +73,7 @@ int main_content(int ac, char **av, char **env, char **path)
     }
     i = split_command_line(path, env, echo);
     free_tab(path);
+    delete_history(&history);
     return i;
 }
 
