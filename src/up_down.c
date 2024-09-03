@@ -7,7 +7,7 @@
 
 #include "../include/my.h"
 
-int line(char buffer[], int *cursor_pos, int *index, char key)
+int take_line(char buffer[], int *cursor_pos, int *index, char key)
 {
     if (*cursor_pos > 0) {
         for (int i = *cursor_pos - 1; i < *index - 1; i++) {
@@ -30,7 +30,7 @@ int put_key_up(int *cursor_pos, int *index, char buffer[])
     if (up_down == NULL)
         return 0;
     for (; *cursor_pos != 0;)
-        line(buffer, cursor_pos, index, 'c');
+        take_line(buffer, cursor_pos, index, 'c');
     sweep_buffer(buffer);
     if (up_down->previous == NULL) {
         str = strdup(up_down->data);
@@ -50,7 +50,7 @@ int put_key_down(int *cursor_pos, int *index, char buffer[])
     if (up_down == NULL)
         return 0;
     for (; *cursor_pos != 0;)
-        line(buffer, cursor_pos, index, 'c');
+        take_line(buffer, cursor_pos, index, 'c');
     sweep_buffer(buffer);
     if (up_down->next == NULL) {
         return 0;

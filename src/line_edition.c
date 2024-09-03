@@ -43,7 +43,7 @@ int ctrl_w(int *index, int *cursor_pos, char buffer[])
             str[i] = buffer[i + cut_length];
         str[i] = '\0';
         for (; *cursor_pos != 0;)
-            line(buffer, cursor_pos, index, 'c');
+            take_line(buffer, cursor_pos, index, 'c');
         sweep_buffer(buffer);
         for (int i = 0; str[i] != '\0'; i++)
             append_into_buffer(index, cursor_pos, buffer, str[i]);
