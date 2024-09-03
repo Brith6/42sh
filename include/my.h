@@ -26,6 +26,7 @@
     #include <unistd.h>
     #include <stdlib.h>
     #include <signal.h>
+    #include <termios.h>
     #include "struct.h"
     #include <glob.h>
 
@@ -34,6 +35,7 @@
     #define __MY_H__
     #define COND(src, d) (src[d.j] != '=' && src[d.j] != '\0')
     #define TWO(src, d, b, c) (src[d.j] != c && src[d.j] != b)
+    #define BUFFER_SIZE 1024
 
 typedef struct my_list list_t;
 struct my_list {
@@ -70,6 +72,7 @@ int left(int *cursor_pos);
 int deactivate_chars(void);
 int ctrl_a(int *cursor_pos);
 char *handle_history(char *s);
+int sweep_buffer(char buffer[]);
 history_t *initialise_history(void);
 int display_history(history_t *list);
 int delete_history(history_t **list);
@@ -82,6 +85,8 @@ int ctrl_y(int *index, int *cursor_pos, char buffer[]);
 int condition_history(history_t **list, request_t **now);
 int delete_request(history_t **list, int ref, char *data);
 int copy_key_value_into_buffer(char buffer[], char *value);
+int put_key_up(int *cursor_pos, int *index, char buffer[]);
+int put_key_down(int *cursor_pos, int *index, char buffer[]);
 char *search_in_history(history_t **list, int id, char *data);
 char *replace_to_history(history_t **list, int id, char *data);
 int redirection_key(int *cursor_pos, int *index, char buffer[]);

@@ -7,22 +7,42 @@
 
 #include "../include/my.h"
 
+char *return_lastnode_or_not(void)
+{
+    if (history->last == NULL)
+        return "\0";
+    printf("%s\n", history->last->data);
+    append_to_history(&history, history->last->data);
+    return history->last->data;
+}
+
+char *event_error_msg(int id, char *data)
+{
+    if (id == 0 && data[0] != '0') {
+        printf("%s: Event not found.\n", data);
+    } else
+        printf("%d: Event not found.\n", id);
+    return "\0";
+}
+
 char *replace_to_history(history_t **list, int id, char *data)
 {
     char *str = NULL;
 
+    if (id == -2)
+        return return_lastnode_or_not();
     str = search_in_history(list, id, data);
-    if (str != NULL) {
-        delete_request(list, id, data);
+    if (str != NULL && id != -1) {
+        delete_request(list, -2, data);
         append_to_history(list, str);
         printf("%s\n", str);
         return str;
     }
-    if (str == NULL && id == -1)
+    if (str == NULL && id == -1) {
         append_to_history(list, data);
-    if (id != - 1 && str == NULL) {
-        printf("%d: Event not found.\n", id);
-        return "\0";
+        return data;
     }
+    if (id != - 1 && str == NULL)
+        return event_error_msg(id, data);
     return NULL;
 }

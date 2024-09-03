@@ -6,8 +6,13 @@
 */
 
 #include "../include/my.h"
+
+char buffer[BUFFER_SIZE];
 history_t *history;
+request_t *up_down;
+int cursor_pos;
 int max;
+
 int check_space(char *str)
 {
     int i = 0;
@@ -81,6 +86,10 @@ int main(int ac, char **av, char **env)
     s_and = 0;
     s_or = 0;
     pid = NULL;
+    cursor_pos = 0;
+    deactivate_chars();
+    init_buffer();
     history = initialise_history();
+    up_down = history->last;
     return main_content(ac, av, env, path);
 }

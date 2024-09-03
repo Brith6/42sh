@@ -118,15 +118,17 @@ static char **continue_in_split_command_line(char **tab, char *s)
 
 int split_command_line(char **path, char **env, int echo)
 {
+    int index = 0;
     char **tab = NULL;
     char *s = NULL;
 
     write(1, "$>", 2);
-    while (getline(&line, &n, stdin) != -1) {
-        s = handle_history(line);
+    while (return_line_command(buffer, &index, &cursor_pos) == 1) {
+        s = handle_history(buffer);
         tab = continue_in_split_command_line(tab, s);
         if (tab == NULL)
             continue;
+        sweep_buffer(buffer);
         echo = split(echo, tab, path, env);
         if (s_and == 1 && echo != 0) {
             s_and = 0;
