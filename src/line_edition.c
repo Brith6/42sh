@@ -30,6 +30,28 @@ int ctrl_k(int *index, int *cursor_pos, char buffer[])
     return 0;
 }
 
+int ctrl_w(int *index, int *cursor_pos, char buffer[])
+{
+    char str[BUFFER_SIZE];
+    int i = 0;
+
+    if (*index >= *cursor_pos && *cursor_pos >= 0) {
+        cut_length = *cursor_pos;
+        strncpy(cut_buffer, buffer, cut_length);
+        cut_buffer[cut_length] = '\0';
+        for (i = 0; i < *index - cut_length; i++)
+            str[i] = buffer[i + cut_length];
+        str[i] = '\0';
+        for (; *cursor_pos != 0;)
+            line(buffer, cursor_pos, index, 'c');
+        sweep_buffer(buffer);
+        for (int i = 0; str[i] != '\0'; i++)
+            append_into_buffer(index, cursor_pos, buffer, str[i]);
+        ctrl_a(cursor_pos);
+    }
+    return 0;
+}
+
 int ctrl_y(int *index, int *cursor_pos, char buffer[])
 {
     if (*index + cut_length < BUFFER_SIZE - 1) {

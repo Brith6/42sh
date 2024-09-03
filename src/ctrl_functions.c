@@ -25,6 +25,23 @@ int ctrl_e(int *cursor_pos, int *index)
     return 0;
 }
 
+int another_switch_case(char buffer[], int *cursor_pos, int *index, char key)
+{
+    switch (key) {
+    case 11:
+        ctrl_k(index, cursor_pos, buffer);
+        break;
+    case 25:
+        ctrl_y(index, cursor_pos, buffer);
+        break;
+    case 23:
+        ctrl_w(index, cursor_pos, buffer);
+        break;
+    default:
+        append_into_buffer(index, cursor_pos, buffer, key);
+    }
+}
+
 int ctrl_functions(char buffer[], int *cursor_pos, int *index, char key)
 {
     switch (key) {
@@ -34,17 +51,11 @@ int ctrl_functions(char buffer[], int *cursor_pos, int *index, char key)
     case 5:
         ctrl_e(cursor_pos, index);
         break;
-    case 11:
-        ctrl_k(index, cursor_pos, buffer);
-        break;
-    case 25:
-        ctrl_y(index, cursor_pos, buffer);
-        break;
     case 27:
         redirection_key(cursor_pos, index, buffer);
         break;
     default:
-        append_into_buffer(index, cursor_pos, buffer, key);
+        another_switch_case(buffer, cursor_pos, index, key);
     }
     return 0;
 }
