@@ -101,7 +101,7 @@ static void free_pid(void)
     write(1, "$>", 2);
 }
 
-static char **continue_in_split_command_line(char **tab, char *s)
+static char **continue1_in_split_command_line(char **tab, char *s)
 {
     if (s[0] == '\0') {
         write(1, "$>", 2);
@@ -116,6 +116,19 @@ static char **continue_in_split_command_line(char **tab, char *s)
     return tab;
 }
 
+static int continue2_in_split_command_line(char *s)
+{
+    if (s_and == 1 && echo != 0) {
+        s_and = 0;
+        write(1, "$>", 2);
+        return 1;
+    }
+    if (echo == 2)
+        echo = check_null_command(s);
+    free_pid();
+    return 0;
+}
+
 int split_command_line(char **path, char **env, int echo)
 {
     int index = 0;
@@ -125,19 +138,13 @@ int split_command_line(char **path, char **env, int echo)
     write(1, "$>", 2);
     while (return_line_command(buffer, &index, &cursor_pos) == 1) {
         s = handle_history(buffer);
-        tab = continue_in_split_command_line(tab, s);
+        tab = continue1_in_split_command_line(tab, s);
         if (tab == NULL)
             continue;
         sweep_buffer(buffer);
         echo = split(echo, tab, path, env);
-        if (s_and == 1 && echo != 0) {
-            s_and = 0;
-            write(1, "$>", 2);
+        if (continue2_in_split_command_line(s) == 1)
             continue;
-        }
-        if (echo == 2)
-            echo = check_null_command(s);
-        free_pid();
     }
     return echo;
 }
