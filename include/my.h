@@ -215,8 +215,10 @@ char **table_without(char **instruction);
 glob_t globbings(char **tab, int off);
 // int len(char *const *tab);
 /*--------------------------Bryann functions--------------------------------*/
+char *cleaner(char *str);
 char *extract(char *c_str, char c1, char c2);
-char **mix_array(char *str1, char *str2, char *keep, char sep);
-char **split_str1(char *src, char c1, char c2, char sep);
-char **split_str(char *src, char sep);
+int count_words(char **tab);
+int find_char(int i, char **tab);
+char *process_quotes(char *src, char **tab, int *i, int *k);
+char **split_str(char *src);
 #endif

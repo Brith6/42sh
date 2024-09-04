@@ -32,14 +32,16 @@ SRC	=	./src/parsing.c\
 		./src/handle_history.c\
 		./src/and_separator.c\
 		./src/or_separator.c\
-		./src/globbings.c	\
-		./src/ctrl_functions.c	\
-		./src/deactivate_chars.c	\
-		./src/line_edition.c	\
-		./src/rebinding_functions.c	\
-		./src/clean.c	\
-		./src/up_down.c	\
-		./src/globe.c
+		./src/globbings.c\
+		./src/ctrl_functions.c\
+		./src/deactivate_chars.c\
+		./src/line_edition.c\
+		./src/rebinding_functions.c\
+		./src/clean.c\
+		./src/up_down.c\
+		./src/globe.c\
+		./src/clean_str.c\
+		./src/inhibitors.c
 all	:
 	gcc -g -g3 $(SRC) -o 42sh
 
