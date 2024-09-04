@@ -10,7 +10,8 @@
 static int replace(char *src, char c, int i)
 {
     for (i = i; src[i] != '\0' &&
-    (!(src[i] >= 97 && src[i] <= 122)) && src[i] != ';'; i++)
+    (!(src[i] >= 97 && src[i] <= 122)) && src[i] != ';' &&
+    src[i] != '`' && src[i] != '"' && src[i] != '\''; i++)
         src[i] = ';';
     return i;
 }
