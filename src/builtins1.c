@@ -70,8 +70,10 @@ int unset_env(char **tab, char **env, list_t **list)
     return 0;
 }
 
-static int is_builtin(char **tab, char **env)
+static int is_builtin(char **tab, char **env, char **path)
 {
+    if (my_strcmp(tab[0], "where") == 0 || my_strcmp(tab[0], "which") == 0)
+        return where_which_command(tab, env, path);
     if (my_strcmp(tab[0], "cd") == 0)
         return change_dir(tab, env);
     if (my_strcmp(tab[0], "env") == 0)
@@ -96,7 +98,7 @@ int command_options(char **tab, char **env, char **path, char *st)
         max = 0;
         return 0;
     }
-    result = is_builtin(tab, env);
+    result = is_builtin(tab, env, path);
     if (result != 2)
         return result;
     else if (path == NULL)

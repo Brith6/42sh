@@ -112,6 +112,7 @@ extern int p;
 extern int s_and;
 extern int s_or;
 extern int max;
+int where_which_command(char **tab, char **env, char **path);
 char **globbing_table(char **tab);
 int options_in_split(int echo, char *st, char **path, char **env);
 int return_in_split(char **tab1, char *str, char **path, char **env);
