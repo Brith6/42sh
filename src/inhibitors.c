@@ -54,7 +54,6 @@ char *process_quotes(char *src, char **tab, int *i, int *k)
     while (tab[*i + 1] != NULL &&
         tab[*i + 1][strlen(tab[*i + 1]) - 1] != tab[j][0])
         (*i)++;
-    (*i)++;
     (*k)++;
     return result;
 }
@@ -74,6 +73,7 @@ char **split_str(char *src)
             k++;
         }
     }
-    array[k] = NULL;
+    if (tab[i] == NULL)
+        array[k] = NULL;
     return array;
 }
