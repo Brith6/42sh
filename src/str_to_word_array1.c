@@ -68,7 +68,7 @@ static void replace_tabulations_by_space1(char *src)
     }
 }
 
-char **my_str_to_word_array1(char *src, char c, char b)
+char **split_str(char *src, char c, char b)
 {
     value_t d = {0, 0, 0};
     int *tab = col1(src, c, b);

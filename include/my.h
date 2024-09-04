@@ -221,5 +221,5 @@ char *extract(char *c_str, char c1, char c2);
 int count_words(char **tab);
 int find_char(int i, char **tab);
 char *process_quotes(char *src, char **tab, int *i, int *k);
-char **split_str(char *src);
+char **split_str(char *src, char c, char b);
 #endif

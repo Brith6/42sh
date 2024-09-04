@@ -39,7 +39,7 @@ int options_in_split(int echo, char *st, char **path, char **env)
 
     k = find_pipe(st);
     if (k == 1) {
-        tab1 = split_str(st);
+        tab1 = split_words(st);
         str = check_redirect(tab1);
         echo = my_getline(env, tab1, path, str);
     }

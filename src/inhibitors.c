@@ -54,15 +54,17 @@ char *process_quotes(char *src, char **tab, int *i, int *k)
     while (tab[*i + 1] != NULL &&
         tab[*i + 1][strlen(tab[*i + 1]) - 1] != tab[j][0])
         (*i)++;
+    if (tab[*i + 1] != NULL)
+        (*i)++;
     (*k)++;
     return result;
 }
 
-char **split_str(char *src)
+char **my_str_to_word_array1(char *src, char c, char b)
 {
     int k = 0;
     int i = 0;
-    char **tab = split_words(src);
+    char **tab = split_str(src, c, b);
     char **array = malloc(sizeof(char *) * (count_words(tab) + 1));
 
     for (; tab[i] != NULL; i++) {
