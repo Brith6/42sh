@@ -88,7 +88,6 @@ int main(int ac, char **av, char **env)
     s_or = 0;
     pid = NULL;
     cursor_pos = 0;
-    deactivate_chars();
     init_buffer();
     history = initialise_history();
     up_down = history->last;

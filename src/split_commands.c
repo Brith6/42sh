@@ -136,12 +136,11 @@ int split_command_line(char **path, char **env, int echo)
     char *s = NULL;
 
     write(1, "$>", 2);
-    while (return_line_command(buffer, &index, &cursor_pos) == 1) {
-        s = handle_history(buffer);
+    while (getline(&line, &n, stdin) != -1) {
+        s = handle_history(line);
         tab = continue1_in_split_command_line(tab, s);
         if (tab == NULL)
             continue;
-        sweep_buffer(buffer);
         echo = split(echo, tab, path, env);
         if (continue2_in_split_command_line(s) == 1)
             continue;
