@@ -206,6 +206,21 @@ char **split_words(char *str);
 char **change_env(char **env, char *str, char *old);
 int find_and(char *str);
 /*----------------------------Tobilius Cranius------------------------*/
+typedef struct alias {
+    char *cmd;
+    char *aliases;
+    int check;
+    struct alias *next;
+}alias_t;
+extern alias_t *alias;
+extern int ver;
+extern char **cmd;
+extern int par;
+alias_t *add_to_alias(alias_t **list, char *str, char *aliases);
+int delete_in_list_d(alias_t **begin, char *ref);
+int aliases_path(char **cmd);
+int unalias_path(char **cmd);
+int alias_without_params(void);
 int without_globbings(char **the_path);
 int number_of_dot(char **the_path_composite, char *pwd);
 int total_number(char *pwd);
@@ -214,6 +229,8 @@ char **new_exec_table(char **old, char **news);
 int check_if_globbing(char *cmd);
 char **table_without(char **instruction);
 glob_t globbings(char **tab, int off);
+char **tok_word(char *str, char *sep, char c);
+char **tab_modifier(char **tab, int size);
 // int len(char *const *tab);
 /*--------------------------Bryann functions--------------------------------*/
 char *cleaner(char *str);

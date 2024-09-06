@@ -12,6 +12,10 @@ history_t *history;
 request_t *up_down;
 int cursor_pos;
 int max;
+int ver;
+char **cmd;
+int par;
+alias_t *alias;
 
 int check_space(char *str)
 {
@@ -81,6 +85,10 @@ int main(int ac, char **av, char **env)
 {
     char **path = find_path(env);
 
+    par = 0;
+    ver = 0;
+    alias = NULL;
+    cmd = NULL;
     max = 0;
     check = 0;
     k = 0;

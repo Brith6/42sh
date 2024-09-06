@@ -84,6 +84,12 @@ static int is_builtin(char **tab, char **env, char **path)
         return unset_env(tab, env, list);
     if (my_strcmp(tab[0], "history") == 0)
         return display_history(history);
+    if (my_strcmp(tab[0], "unalias") == 0 && len(tab) >= 1)
+        return unalias_path(tab);
+    if (my_strcmp(tab[0], "alias") == 0 && len(tab) == 1)
+        return alias_without_params();
+    if (my_strcmp(tab[0], "alias") == 0 && len(tab) > 1)
+        return aliases_path(tab);
     return 2;
 }
 
@@ -92,6 +98,7 @@ int command_options(char **tab, char **env, char **path, char *st)
     char *command = NULL;
     char *str = NULL;
     int result = 0;
+    int size = 0;
 
     tab = globbing_table(tab);
     if (max == 1){
@@ -99,6 +106,7 @@ int command_options(char **tab, char **env, char **path, char *st)
         return 0;
     }
     result = is_builtin(tab, env, path);
+    tab = tab_modifier(tab, size);
     if (result != 2)
         return result;
     else if (path == NULL)

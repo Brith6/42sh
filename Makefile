@@ -42,7 +42,9 @@ SRC	=	./src/parsing.c\
 		./src/globe.c\
 		./src/clean_str.c\
 		./src/inhibitors.c\
-		./src/where_which.c
+		./src/where_which.c	\
+		./src/alias.c	\
+		./src/tab_modifier.c
 all	:
 	gcc -g -g3 $(SRC) -o 42sh
 
