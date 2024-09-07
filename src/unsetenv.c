@@ -74,6 +74,8 @@ void free_list(list_t **list)
     list_t *cpy = *list;
     list_t *prev = *list;
 
+    if (*list == NULL)
+        return;
     while (cpy != NULL) {
         prev = cpy;
         cpy = cpy->next;

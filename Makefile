@@ -44,7 +44,11 @@ SRC	=	./src/parsing.c\
 		./src/inhibitors.c\
 		./src/where_which.c	\
 		./src/alias.c	\
-		./src/tab_modifier.c
+		./src/tab_modifier.c\
+		./src/local_variables.c\
+		./src/unset_variables.c\
+		./src/handle_local_variables.c\
+		./src/list_to_tab.c
 all	:
 	gcc -g -g3 $(SRC) -o 42sh
 

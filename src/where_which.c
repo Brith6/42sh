@@ -31,6 +31,27 @@ int where_is_command(char **tab, char *str, char **env, char **path)
         return 1;
 }
 
+int cut_where_which_command(char **tab, char *str)
+{
+    if (my_strcmp(str, "cd") == 0 && my_strcmp(tab[0], "where") == 0)
+            write(1, "cd is a shell built-in\n", 23);
+    if (my_strcmp(str, "cd") == 0 && my_strcmp(tab[0], "which") == 0)
+            printf("cd: shell built-in command.");
+    if ((my_strcmp(str, "setenv") == 0 ||
+    my_strcmp(str, "unsetenv") == 0 || my_strcmp(str, "set") == 0) &&
+    my_strcmp(tab[0], "where") == 0) {
+        printf("%s is a shell built-in\n", str);
+        return 1;
+    }
+    if ((my_strcmp(str, "setenv") == 0 ||
+    my_strcmp(str, "unsetenv") == 0 || my_strcmp(str, "set") == 0) &&
+    my_strcmp(tab[0], "where") == 0) {
+        printf("%s: shell built-in command.\n", str);
+        return 1;
+    }
+    return 0;
+}
+
 int where_which_command(char **tab, char **env, char **path)
 {
     int is_command = 0;
@@ -38,15 +59,8 @@ int where_which_command(char **tab, char **env, char **path)
     int l = 0;
 
     for (int i = 1; tab[i] != NULL; i++) {
-        if (my_strcmp(tab[i], "cd") == 0) {
-            write(1, "cd is a shell built-in\n", 23);
-        }
-        if (my_strcmp(tab[i], "setenv") == 0 ||
-        my_strcmp(tab[i], "unsetenv") == 0) {
-            write(1, tab[i], my_strlen(tab[i]));
-            write(1, " is a shell built-in\n", 21);
+        if (cut_where_which_command(tab, tab[i]) == 1)
             continue;
-        }
         str = my_strcat("/", tab[i]);
         is_command = where_is_command(tab, str, env, path);
         if (is_command == 1)

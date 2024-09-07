@@ -71,12 +71,16 @@ int main_content(int ac, char **av, char **env, char **path)
         return file_dir(av[1]);
     list = malloc(sizeof(list_t *));
     *list = NULL;
+    local = malloc(sizeof(list_t *));
+    *local = NULL;
     while (env[i] != NULL) {
         first_push_back(list, my_strdup(env[i]));
         i++;
     }
     i = split_command_line(path, env, echo);
     free_tab(path);
+    free_list(list);
+    free_list(local);
     delete_history(&history);
     return i;
 }

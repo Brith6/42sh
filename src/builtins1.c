@@ -93,6 +93,22 @@ static int is_builtin(char **tab, char **env, char **path)
     return 2;
 }
 
+static int result_values(char **tab, char **env, char **path, int size)
+{
+    int result = 0;
+
+    result = local_variables_commands(tab);
+    if (result != 2)
+        return result;
+    result = is_builtin(tab, env, path);
+    tab = tab_modifier(tab, size);
+    if (result != 2)
+        return result;
+    else if (path == NULL)
+        return 0;
+    return 2;
+}
+
 int command_options(char **tab, char **env, char **path, char *st)
 {
     char *command = NULL;
@@ -105,12 +121,9 @@ int command_options(char **tab, char **env, char **path, char *st)
         max = 0;
         return 0;
     }
-    result = is_builtin(tab, env, path);
-    tab = tab_modifier(tab, size);
+    result = result_values(tab, env, path, size);
     if (result != 2)
         return result;
-    else if (path == NULL)
-        return 0;
     str = my_strcat("/", tab[0]);
     command = find_command(str, env, path);
     return execute_command(command, tab, env, st);

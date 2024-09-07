@@ -101,6 +101,7 @@ int append_into_buffer(int *index, int *cursor_pos, char buffer[], char key);
 
 /*--------------------------Maite's functions--------------------------------*/
 extern list_t **list;
+extern list_t **local;
 extern int check;
 extern pid_t *pid;
 extern int k;
@@ -112,6 +113,14 @@ extern int p;
 extern int s_and;
 extern int s_or;
 extern int max;
+char *search(char *str);
+int echo_local(char **tab);
+int set_variable(char **tab, list_t **local);
+int echo_local(char **tab);
+int sort_local_variables(void);
+int unset_variable(char **tab, list_t **local);
+int local_settings(char **tab);
+int local_variables_commands(char **tab);
 int where_which_command(char **tab, char **env, char **path);
 char **globbing_table(char **tab);
 int options_in_split(int echo, char *st, char **path, char **env);
