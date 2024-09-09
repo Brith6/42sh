@@ -15,7 +15,9 @@ int max;
 int ver;
 char **cmd;
 int par;
+int cmpt;
 alias_t *alias;
+int al_one;
 
 int check_space(char *str)
 {
@@ -77,7 +79,7 @@ int main_content(int ac, char **av, char **env, char **path)
         first_push_back(list, my_strdup(env[i]));
         i++;
     }
-    i = split_command_line(path, env, echo);
+    i = split_command_line(path, env);
     free_tab(path);
     free_list(list);
     free_list(local);
@@ -89,9 +91,11 @@ int main(int ac, char **av, char **env)
 {
     char **path = find_path(env);
 
+    al_one = 0;
     par = 0;
     ver = 0;
     alias = NULL;
+    cmpt = 0;
     cmd = NULL;
     max = 0;
     check = 0;
@@ -100,6 +104,7 @@ int main(int ac, char **av, char **env)
     s_or = 0;
     pid = NULL;
     cursor_pos = 0;
+    if_alias = 0;
     init_buffer();
     history = initialise_history();
     up_down = history->last;

@@ -42,8 +42,8 @@ int handle_exec_error(char *command)
 
 static int exec_builtins(char *command, char **tab, char **env, char *str)
 {
-    if (my_strcmp(tab[0], "cd") == 0 || my_strcmp(tab[0], "setenv") == 0 ||
-        my_strcmp(tab[0], "unsetenv") == 0)
+    if (my_strcmp(tab[0], "setenv") == 0 ||
+        my_strcmp(tab[0], "unsetenv") == 0 || my_strcmp(tab[0], "cd") == 0)
         cut(tab, env);
     if (my_strcmp(tab[0], "cd") != 0 && my_strcmp(tab[0], "setenv") != 0 &&
         my_strcmp(tab[0], "unsetenv") != 0 && execve(command, tab, env) == -1)

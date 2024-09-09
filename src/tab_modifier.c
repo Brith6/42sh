@@ -5,13 +5,15 @@
 ** This function if for the tab_modifer
 */
 #include "../include/my.h"
-static int if_alias;
+int if_alias;
 char *line_ver(alias_t *temp, char **tab, int *size, int i)
 {
     if (strcmp(temp->cmd, tab[i]) == 0){
         tab[i] = temp->aliases;
         if_alias = 1;
+        al_one = 1;
         *size++;
+        cmpt++;
     }
     return tab[i];
 }
@@ -21,7 +23,9 @@ char **verif_alias(char **tab, int size)
     alias_t *temp = alias;
 
     if_alias = 0;
-    for (int i = 0; tab[i]; i++){
+    if (alias == NULL || tab == NULL)
+        return tab;
+    for (int i = 0; tab[i] != NULL; i++){
         temp = alias;
         while (temp != NULL){
             tab[i] = line_ver(temp, tab, &size, i);
@@ -36,10 +40,13 @@ char **tab_modifier(char **tab, int size)
     int j = 0;
     char **temp;
 
+    al_one = 0;
+    if (alias == NULL)
+        return tab;
     tab = verif_alias(tab, size);
     while (if_alias == 1)
         tab = verif_alias(tab, size);
-    cmd = malloc(sizeof(char *) * (size + len(tab) + 1));
+    cmd = malloc(sizeof(char *) * (cmpt + len(tab) + 1));
     for (int i = 0; tab[i] != NULL; i++){
         temp = tok_word(tab[i], " ", ' ');
         for (int k = 0; temp[k] != NULL; k++){

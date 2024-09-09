@@ -111,6 +111,7 @@ static char **continue1_in_split_command_line(char **tab, char *s)
     tab = my_str_to_word_array(s, ';');
     if (tab[0][0] == '\0') {
         echo = check_null_command(s);
+        printf("in check null command\n");
         return NULL;
     }
     return tab;
@@ -123,13 +124,14 @@ static int continue2_in_split_command_line(char *s)
         write(1, "$>", 2);
         return 1;
     }
-    if (echo == 2)
+    if (echo == 2){
         echo = check_null_command(s);
+    }
     free_pid();
     return 0;
 }
 
-int split_command_line(char **path, char **env, int echo)
+int split_command_line(char **path, char **env)
 {
     int index = 0;
     char **tab = NULL;

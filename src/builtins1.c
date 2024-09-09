@@ -27,12 +27,11 @@ static char **save_env(char **env)
 
 int execute_command(char *command, char **tab, char **env, char *str)
 {
-    if (command != NULL)
+    if (command != NULL){
         return execute(command, tab, env, str);
-    else {
+    } else {
         write(2, tab[0], my_strlen(tab[0]));
         write(2, ": Command not found.\n", 21);
-        free_tab(tab);
         tab = NULL;
         return 1;
     }
@@ -52,7 +51,6 @@ int set_env(char **tab, char **env, list_t **list)
         return 1;
     env = my_setenv(env, tab, list);
     sv = save_env(env);
-    free_tab(tab);
     tab = NULL;
     return 0;
 }
@@ -72,6 +70,13 @@ int unset_env(char **tab, char **env, list_t **list)
 
 static int is_builtin(char **tab, char **env, char **path)
 {
+    if (my_strcmp(tab[0], "unalias") == 0 && len(tab) >= 1)
+        return unalias_path(tab);
+    if (my_strcmp(tab[0], "alias") == 0 && len(tab) == 1)
+        return alias_without_params();
+    if (my_strcmp(tab[0], "alias") == 0 && len(tab) > 1)
+        return aliases_path(tab);
+    tab = tab_modifier(tab, 0);
     if (my_strcmp(tab[0], "where") == 0 || my_strcmp(tab[0], "which") == 0)
         return where_which_command(tab, env, path);
     if (my_strcmp(tab[0], "cd") == 0)
@@ -84,12 +89,6 @@ static int is_builtin(char **tab, char **env, char **path)
         return unset_env(tab, env, list);
     if (my_strcmp(tab[0], "history") == 0)
         return display_history(history);
-    if (my_strcmp(tab[0], "unalias") == 0 && len(tab) >= 1)
-        return unalias_path(tab);
-    if (my_strcmp(tab[0], "alias") == 0 && len(tab) == 1)
-        return alias_without_params();
-    if (my_strcmp(tab[0], "alias") == 0 && len(tab) > 1)
-        return aliases_path(tab);
     return 2;
 }
 
@@ -101,7 +100,6 @@ static int result_values(char **tab, char **env, char **path, int size)
     if (result != 2)
         return result;
     result = is_builtin(tab, env, path);
-    tab = tab_modifier(tab, size);
     if (result != 2)
         return result;
     else if (path == NULL)
@@ -116,12 +114,15 @@ int command_options(char **tab, char **env, char **path, char *st)
     int result = 0;
     int size = 0;
 
+    cmpt = 0;
     tab = globbing_table(tab);
     if (max == 1){
         max = 0;
         return 0;
     }
     result = result_values(tab, env, path, size);
+    if (al_one)
+        tab = cmd;
     if (result != 2)
         return result;
     str = my_strcat("/", tab[0]);
