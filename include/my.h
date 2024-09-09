@@ -158,7 +158,7 @@ void output(int status);
 int split1(char **env, char **tab, char **path);
 int my_getline1(char **env, char **tab, char **path, char *str);
 void replace_tab_space_by_semicolon(char *src, char c);
-int split_command_line(char **path, char **env, int echo);
+int split_command_line(char **path, char **env);
 int file_dir(char *path);
 void replace_tabulations_by_space(char *src);
 int find_slash(char *str);
@@ -214,7 +214,7 @@ void free_tab(char **tab);
 char **split_words(char *str);
 char **change_env(char **env, char *str, char *old);
 int find_and(char *str);
-/*----------------------------Tobilius Cranius------------------------*/
+/*----------------------------Tobi Fonction's------------------------*/
 typedef struct alias {
     char *cmd;
     char *aliases;
@@ -225,6 +225,9 @@ extern alias_t *alias;
 extern int ver;
 extern char **cmd;
 extern int par;
+extern int cmpt;
+extern int if_alias;
+extern int al_one;
 alias_t *add_to_alias(alias_t **list, char *str, char *aliases);
 int delete_in_list_d(alias_t **begin, char *ref);
 int aliases_path(char **cmd);
@@ -240,6 +243,7 @@ char **table_without(char **instruction);
 glob_t globbings(char **tab, int off);
 char **tok_word(char *str, char *sep, char c);
 char **tab_modifier(char **tab, int size);
+void sorted_list(alias_t **av, int ac);
 // int len(char *const *tab);
 /*--------------------------Bryann functions--------------------------------*/
 char *cleaner(char *str);
