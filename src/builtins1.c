@@ -8,6 +8,7 @@
 #include "../include/my.h"
 
 char **sv;
+int repeat;
 
 static char **save_env(char **env)
 {
@@ -32,6 +33,8 @@ int execute_command(char *command, char **tab, char **env, char *str)
     } else {
         write(2, tab[0], my_strlen(tab[0]));
         write(2, ": Command not found.\n", 21);
+        if (repeat != 1)
+            free_tab(tab);
         tab = NULL;
         return 1;
     }

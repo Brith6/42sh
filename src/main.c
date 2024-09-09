@@ -87,10 +87,8 @@ int main_content(int ac, char **av, char **env, char **path)
     return i;
 }
 
-int main(int ac, char **av, char **env)
+static void initialise_global_variables(void)
 {
-    char **path = find_path(env);
-
     al_one = 0;
     par = 0;
     ver = 0;
@@ -102,9 +100,17 @@ int main(int ac, char **av, char **env)
     k = 0;
     s_and = 0;
     s_or = 0;
+    repeat = 0;
     pid = NULL;
     cursor_pos = 0;
     if_alias = 0;
+}
+
+int main(int ac, char **av, char **env)
+{
+    char **path = find_path(env);
+
+    initialise_global_variables();
     init_buffer();
     history = initialise_history();
     up_down = history->last;

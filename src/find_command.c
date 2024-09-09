@@ -56,7 +56,7 @@ int dir_cond(char **tab)
     write(2, ": Permission denied.\n", 21);
 }
 
-static int my_echo(char **tab, char **env, char **path, char *str)
+static int command_is_dir_or_bin(char **tab, char **env, char *str)
 {
     DIR *p = opendir(tab[0]);
 
@@ -75,6 +75,19 @@ static int my_echo(char **tab, char **env, char **path, char *str)
             exit(1);
         } else
             return execute_command(tab[0], tab, env, str);
+    }
+    return -1;
+}
+
+static int my_echo(char **tab, char **env, char **path, char *str)
+{
+    int result = command_is_dir_or_bin(tab, env, str);
+
+    if (result != -1)
+        return result;
+    if (my_strcmp(tab[0], "repeat") == 0) {
+        repeat = 1;
+        return repeat_command(tab, env, path, str);
     }
     return command_options(tab, env, path, str);
 }

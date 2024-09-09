@@ -49,7 +49,8 @@ SRC	=	./src/parsing.c\
 		./src/unset_variables.c\
 		./src/handle_local_variables.c\
 		./src/list_to_tab.c	\
-		./src/sorted_params.c
+		./src/sorted_params.c\
+		./src/repeat.c
 all	:
 	gcc -g -g3 $(SRC) -o 42sh
 

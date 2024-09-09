@@ -8,6 +8,7 @@
 #include "../include/my.h"
 
 static char *old;
+static int prev;
 
 int is_dir(char *path)
 {
@@ -63,7 +64,7 @@ int change_prev_dir(char **env)
 {
     char *reper1 = NULL;
 
-    if (old == NULL) {
+    if (old == NULL || prev == 0) {
         write(2, ": No such file or directory.\n", 29);
         return 1;
     }
@@ -91,14 +92,14 @@ int basic_cd(char *str, char **env)
             write(2, "Not a directory.\n", 17);
             return 1;
         }
-        write(2, strerror(errno), my_strlen(strerror(errno)));
-        write(2, "\n", 1);
+        write(2, "No such file or directory.\n", 27);
         return 1;
     }
     reper = getcwd(reper, 1024);
     reper = my_strcat("PWD=", reper);
     reper1 = my_strcat("OLDPWD=", old);
     env = change_env(env, reper, reper1);
+    prev++;
     return 0;
 }
 
