@@ -6,7 +6,7 @@
 */
 
 #include "../include/my.h"
-
+static int count;
 int n_ligne(char *str, char c)
 {
     int i = 0;
@@ -96,9 +96,37 @@ int delete_in_list_d(alias_t **begin, char *ref)
     return 0;
 }
 
+static alias_t **from_list_to_array(void)
+{
+    int i = 0;
+    alias_t **double_array;
+
+    for (alias_t *temp = alias; temp != NULL; temp = temp->next)
+        i++;
+    count = i;
+    double_array = (malloc(sizeof(alias_t *) * (i + 1)));
+    i = 0;
+    for (alias_t *temp = alias; temp != NULL; temp = temp->next){
+        double_array[i] = temp;
+        i++;
+    }
+    double_array[i] = NULL;
+    return double_array;
+}
+
+static void from_array_to_linked_list(alias_t **arr)
+{
+    alias_t *new_alias = NULL;
+
+    for (int i = 0; arr[i] != NULL; i++)
+        new_alias = add_to_alias(&new_alias, arr[i]->cmd, arr[i]->aliases);
+    alias = new_alias;
+}
+
 int aliases_path(char **cmd)
 {
     char *all_params = malloc(sizeof(char) * 1);
+    alias_t **alias_array;
 
     par = 0;
     all_params[0] = '\0';
@@ -113,5 +141,8 @@ int aliases_path(char **cmd)
         return 0;
     delete_in_list_d(&alias, cmd[1]);
     alias = add_to_alias(&alias, cmd[1], all_params);
+    alias_array = from_list_to_array();
+    sorted_list(alias_array, count);
+    from_array_to_linked_list(alias_array);
     return 0;
 }
