@@ -32,7 +32,7 @@ void output(int status)
 int for_errno(void)
 {
     if (errno == ENOEXEC) {
-        write(2, ": Exec format error. Wrong Architecture.\n", 41);
+        write(2, ": Exec format error. Binary file not executable.\n", 49);
         exit(1);
     }
     return 0;

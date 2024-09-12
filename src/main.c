@@ -104,6 +104,8 @@ static void initialise_global_variables(void)
     pid = NULL;
     cursor_pos = 0;
     if_alias = 0;
+    f_or = 0;
+    f_and = 0;
 }
 
 int main(int ac, char **av, char **env)

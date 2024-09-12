@@ -124,7 +124,7 @@ static int continue2_in_split_command_line(char *s)
         write(1, "$>", 2);
         return 1;
     }
-    if (echo == 2){
+    if (echo == 2) {
         echo = check_null_command(s);
     }
     free_pid();
@@ -143,9 +143,11 @@ int split_command_line(char **path, char **env)
         tab = continue1_in_split_command_line(tab, s);
         if (tab == NULL)
             continue;
-        echo = split(echo, tab, path, env);
+        echo = or_priority(tab, path, env);
         if (continue2_in_split_command_line(s) == 1)
             continue;
+        f_or = 0;
+        s_and = 0;
     }
     return echo;
 }
