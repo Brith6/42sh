@@ -251,7 +251,10 @@ void sorted_list(alias_t **av, int ac);
 char *cleaner(char *str);
 char *extract(char *c_str, char c1, char c2);
 int count_words(char **tab);
+int count_c(char *src, char c);
 int find_char(int i, char **tab);
 char *process_quotes(char *src, int *c, int *i, int *k);
 char **split_str(char *src, char c, char b);
+char *process_magic(char *src, int *c, int *i, int *k);
+char **my_magic_array(char *src, char c, char b);
 #endif

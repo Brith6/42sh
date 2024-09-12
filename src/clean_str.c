@@ -7,6 +7,25 @@
 
 #include "../include/my.h"
 
+int count_words(char **tab)
+{
+    int i = 0;
+
+    for (; tab[i] != NULL; i++);
+    return i;
+}
+
+int count_c(char *src, char c)
+{
+    int k = 0;
+
+    for (int i = 0; src[i] != '\0'; i++) {
+        if (src[i] == c)
+            k++;
+    }
+    return k;
+}
+
 char *condition(char *src, int j)
 {
     if (src[j - 1] == ' ') {

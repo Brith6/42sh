@@ -9,25 +9,6 @@
 
 char **tab;
 
-int count_words(char **tab)
-{
-    int i = 0;
-
-    for (; tab[i] != NULL; i++);
-    return i;
-}
-
-static int count_c(char *src, char c)
-{
-    int k = 0;
-
-    for (int i = 0; src[i] != '\0'; i++) {
-        if (src[i] == c)
-            k++;
-    }
-    return k;
-}
-
 int find_char(int i, char **tab)
 {
     int pos = 0;
