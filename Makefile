@@ -52,7 +52,9 @@ SRC	=	./src/parsing.c\
 		./src/sorted_params.c\
 		./src/repeat.c\
 		./src/handle_sig.c	\
-		./src/priority.c
+		./src/priority.c\
+		./src/my_strstr.c\
+		./src/magics.c
 all	:
 	gcc -g -g3 $(SRC) -o 42sh
 

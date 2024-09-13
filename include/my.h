@@ -221,6 +221,7 @@ void free_tab(char **tab);
 char **split_words(char *str);
 char **change_env(char **env, char *str, char *old);
 int find_and(char *str);
+char *my_strstr(char *str, char *to_find);
 /*----------------------------Tobi Fonction's------------------------*/
 typedef struct alias {
     char *cmd;
