@@ -65,6 +65,7 @@ extern request_t *up_down;
 extern char buffer[BUFFER_SIZE];
 
 int init_buffer(void);
+int sig_handler(void);
 char *returntime(void);
 request_t *up_key(void);
 request_t *down_key(void);

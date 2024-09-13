@@ -112,6 +112,7 @@ int main(int ac, char **av, char **env)
 {
     char **path = find_path(env);
 
+    sig_handler();
     initialise_global_variables();
     init_buffer();
     history = initialise_history();
