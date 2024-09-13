@@ -54,6 +54,7 @@ SRC	=	./src/parsing.c\
 		./src/handle_sig.c	\
 		./src/priority.c\
 		./src/my_strstr.c\
+		./src/jobs.c	\
 		./src/magics.c
 all	:
 	gcc -g -g3 $(SRC) -o 42sh

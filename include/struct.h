@@ -8,6 +8,14 @@
 #ifndef STRUCT_H
     #define STRUCT_H
 
+typedef struct process_s {
+    int id;
+    int i;
+    char command[256];
+    int status;
+    pid_t pid;
+} process_t;
+
 typedef struct request_s {
     int id;
     char *data;

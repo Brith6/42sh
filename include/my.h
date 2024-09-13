@@ -36,6 +36,10 @@
     #define COND(src, d) (src[d.j] != '=' && src[d.j] != '\0')
     #define TWO(src, d, b, c) (src[d.j] != c && src[d.j] != b)
     #define BUFFER_SIZE 1024
+    #define BUFFER_SIZE 1024
+    #define SUSPENDED 0
+    #define CONTINUED 1
+    #define JOBS_NBR 1024
 
 typedef struct my_list list_t;
 struct my_list {
@@ -63,6 +67,10 @@ extern int cursor_pos;
 extern history_t *history;
 extern request_t *up_down;
 extern char buffer[BUFFER_SIZE];
+extern process_t jobs[JOBS_NBR];
+extern int jobs_id;
+extern int is_suspended;
+extern int is_background;
 
 int init_buffer(void);
 int sig_handler(void);

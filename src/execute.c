@@ -6,6 +6,7 @@
 */
 
 #include "../include/my.h"
+
 static char **loop_globe(char **tab)
 {
     for (int i = 0; tab[i] != NULL; i++)
@@ -48,6 +49,7 @@ int execute(char *command, char **tab, char **env, char *str)
         my_strcmp(str, ">") == 0 || my_strcmp(str, ">>") == 0))
         return redirect(command, tab, env, str);
     p = fork();
+    sig_handler();
     if (p == 0) {
         if (execve(command, tab, env) == -1)
             return handle_exec_error(command);

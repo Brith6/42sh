@@ -14,24 +14,24 @@ void sigchld_handler(int sig)
 
 void sigint_handler(int sig)
 {
+    printf("\n");
     return;
 }
 
 void sigtstp_handler(int sig)
 {
+    printf("\n");
+    is_suspended = 1;
     return;
 }
 
 int sig_handler(void)
 {
     struct sigaction sa;
+    struct sigaction sigint;
 
-    sa.sa_handler = sigchld_handler;
-    sa.sa_flags = SA_RESTART;
-    sigemptyset(&sa.sa_mask);
-    sigaction(SIGCHLD, &sa, NULL);
-    sa.sa_handler = sigint_handler;
-    sigaction(SIGINT, &sa, NULL);
+    sigint.sa_handler = sigint_handler;
+    sigaction(SIGINT, &sigint, NULL);
     sa.sa_handler = sigtstp_handler;
     sigaction(SIGTSTP, &sa, NULL);
     return 0;
