@@ -6,7 +6,6 @@
 */
 
 #include "../include/my.h"
-
 static char **loop_globe(char **tab)
 {
     for (int i = 0; tab[i] != NULL; i++)
@@ -33,7 +32,7 @@ void output(int status)
 int for_errno(void)
 {
     if (errno == ENOEXEC) {
-        write(2, ": Exec format error. Binary file not executable.\n", 49);
+        write(2, ": Exec format error. Wrong Architecture.\n", 41);
         exit(1);
     }
     return 0;
@@ -49,7 +48,6 @@ int execute(char *command, char **tab, char **env, char *str)
         my_strcmp(str, ">") == 0 || my_strcmp(str, ">>") == 0))
         return redirect(command, tab, env, str);
     p = fork();
-    sig_handler();
     if (p == 0) {
         if (execve(command, tab, env) == -1)
             return handle_exec_error(command);

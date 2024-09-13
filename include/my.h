@@ -36,10 +36,6 @@
     #define COND(src, d) (src[d.j] != '=' && src[d.j] != '\0')
     #define TWO(src, d, b, c) (src[d.j] != c && src[d.j] != b)
     #define BUFFER_SIZE 1024
-    #define BUFFER_SIZE 1024
-    #define SUSPENDED 0
-    #define CONTINUED 1
-    #define JOBS_NBR 1024
 
 typedef struct my_list list_t;
 struct my_list {
@@ -67,13 +63,8 @@ extern int cursor_pos;
 extern history_t *history;
 extern request_t *up_down;
 extern char buffer[BUFFER_SIZE];
-extern process_t jobs[JOBS_NBR];
-extern int jobs_id;
-extern int is_suspended;
-extern int is_background;
 
 int init_buffer(void);
-int sig_handler(void);
 char *returntime(void);
 request_t *up_key(void);
 request_t *down_key(void);
@@ -122,11 +113,7 @@ extern int p;
 extern int s_and;
 extern int s_or;
 extern int max;
-extern int f_or;
-extern int s_and;
 extern int repeat;
-extern int f_and;
-int or_priority(char **tab, char **path, char **env);
 char *search(char *str);
 int echo_local(char **tab);
 int set_variable(char **tab, list_t **local);
@@ -229,7 +216,6 @@ void free_tab(char **tab);
 char **split_words(char *str);
 char **change_env(char **env, char *str, char *old);
 int find_and(char *str);
-char *my_strstr(char *str, char *to_find);
 /*----------------------------Tobi Fonction's------------------------*/
 typedef struct alias {
     char *cmd;
@@ -265,10 +251,7 @@ void sorted_list(alias_t **av, int ac);
 char *cleaner(char *str);
 char *extract(char *c_str, char c1, char c2);
 int count_words(char **tab);
-int count_c(char *src, char c);
 int find_char(int i, char **tab);
-char *process_quotes(char *src, int *c, int *i, int *k);
+char *process_quotes(char *src, char **tab, int *i, int *k);
 char **split_str(char *src, char c, char b);
-char *process_magic(char *src, int *c, int *i, int *k);
-char **my_magic_array(char *src, char c, char b);
 #endif

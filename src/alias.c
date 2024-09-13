@@ -44,22 +44,15 @@ char **tok_word(char *str, char *sep, char c)
     return map;
 }
 
-static int checker(char *str)
-{
-    for (int i = 0; str[i] != '\0'; i++){
-        if (str[i] == ' ')
-            return 1;
-    }
-    return 0;
-}
-
 alias_t *add_to_alias(alias_t **list, char *str, char *aliases)
 {
     alias_t *new = malloc(sizeof(alias_t));
     alias_t *temp = *list;
 
     new->cmd = strdup(str);
-    new->check = checker(aliases);
+    new->check = 0;
+    if (par == 1)
+        new->check = 1;
     new->next = NULL;
     new->aliases = strdup(aliases);
     if (*list == NULL){

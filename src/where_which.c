@@ -77,8 +77,6 @@ int where_which_command(char **tab, char **env, char **path)
         is_command = where_is_command(tab, str, env, path);
         if (is_command == 1)
             l = 1;
-        if (is_command == 1 && strcmp(tab[0], "which") == 0)
-            printf("%s: Command not found.\n", tab[i]);
     }
     return l;
 }

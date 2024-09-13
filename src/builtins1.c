@@ -75,11 +75,11 @@ static int is_builtin(char **tab, char **env, char **path)
 {
     if (my_strcmp(tab[0], "unalias") == 0 && len(tab) >= 1)
         return unalias_path(tab);
-    tab = tab_modifier(tab, 0);
     if (my_strcmp(tab[0], "alias") == 0 && len(tab) == 1)
         return alias_without_params();
     if (my_strcmp(tab[0], "alias") == 0 && len(tab) > 1)
         return aliases_path(tab);
+    tab = tab_modifier(tab, 0);
     if (my_strcmp(tab[0], "where") == 0 || my_strcmp(tab[0], "which") == 0)
         return where_which_command(tab, env, path);
     if (my_strcmp(tab[0], "cd") == 0)

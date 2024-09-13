@@ -104,15 +104,12 @@ static void initialise_global_variables(void)
     pid = NULL;
     cursor_pos = 0;
     if_alias = 0;
-    f_or = 0;
-    f_and = 0;
 }
 
 int main(int ac, char **av, char **env)
 {
     char **path = find_path(env);
 
-    sig_handler();
     initialise_global_variables();
     init_buffer();
     history = initialise_history();
