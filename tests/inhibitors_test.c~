@@ -1,0 +1,21 @@
+/*
+** EPITECH PROJECT, 2024
+** unit tests
+** File description:
+** tests for inhibitors functions
+*/
+
+#include <criterion/criterion.h>
+#include "../include/my.h"
+
+Test(test_extract, extract_between_inhibitors)
+{
+    char str[] = "je ne suis 'pas le seul'";
+    extract(str, '\'', '\'');
+}
+
+Test(test_process_quotes, place_str_between_qotes_in_tab)
+{
+    char str[] = "je ne suis 'pas le seul'";
+    process_quotes(str, 0, 3, 3);
+}
